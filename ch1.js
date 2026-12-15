@@ -45,3 +45,14 @@ window.KNX_BANK.push(
   {ch:1,id:44,q:"KNX offers customers the possibility to reduce their energy consumption.",a:true,why:"Presence detectors, daylight harvesting, and HVAC schedules prevent wasted energy."},
   {ch:1,id:45,q:"KNX offers customers the possibility of adaptation of installations to changing requirements.",a:true,why:"Functions are linked in software (ETS) rather than hardwired, so changes require no rewiring."},
   {ch:1,id:46,q:"KNX offers customers increased convenience.",a:true,why:"Automated scenes, remote smartphone control, and master switches simplify daily living."},
+  {ch:1,id:47,q:"The KNX Association itself offers KNX basic courses to KNX installers.",a:false,why:"Courses are delivered by Certified KNX Training Centres."},
+  {ch:1,id:48,q:"KNX offers installers the ability to build a single system using KNX certified devices from different manufacturers.",a:true,why:"Multi-vendor freedom lets installers mix certified devices from over 500 brands."},
+  {ch:1,id:49,q:"KNX has standardized project design software for installers.",a:true,why:"ETS is the single universal tool used to program every KNX brand."},
+  {ch:1,id:50,q:"KNX offers installers the opportunity to customize installations according to customer requirements.",a:true,why:"ETS allows deep customization of logic, dimming curves, delays, and scenes."},
+  {ch:1,id:51,q:"When ETS is started, it will automatically search for updates provided that the computer is connected to the Internet and this function is activated in the ETS Settings.",a:true,why:"ETS includes an automatic update checker when online."},
+  {ch:1,id:52,q:"One of the benefits of certified KNX training is the standardized minimum course content.",a:true,why:"Every certified training centre worldwide teaches the exact same core syllabus."},
+  {ch:1,id:53,q:"One of the benefits of certified KNX training is a recognized qualification after passing a final exam.",a:true,why:"Passing the theoretical and practical exams earns an internationally recognized KNX Certificate."},
+  {ch:1,id:54,q:"One of the benefits of certified KNX training is the guaranteed rebate for KNX products at KNX wholesalers.",a:false,why:"Wholesalers set their own pricing; passing the exam does not guarantee a discount."},
+  {ch:1,id:55,q:"One of the benefits of certified KNX training is the possibility to be registered for KNX partnership.",a:true,why:"Passing the Basic Course exam makes you eligible to register as an official KNX Partner."},
+  {ch:1,id:56,q:"One of the benefits of certified KNX training is the opportunity to advertise using the KNX partner logo.",a:true,why:"Registered KNX Partners may display the official KNX Partner logo."}
+);
