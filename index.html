@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KNX Basic Course — Day 1 System Arguments Quiz (56 Questions)</title>
+<title>KNX Basic Course — Interactive Study Quiz</title>
 <style>
   :root {
     --knx-green: #008542;
-    --knx-green-dark: #006633;
-    --knx-green-light: #e8f5ee;
+    --knx-dark: #006633;
+    --knx-light: #e8f5ee;
     --bg: #f4f7f6;
     --card: #ffffff;
     --text: #1e293b;
@@ -19,303 +19,188 @@
     --wrong: #dc2626;
     --wrong-bg: #fee2e2;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
-  .container { max-width: 820px; margin: 0 auto; }
-  header { background: var(--knx-green); color: #fff; padding: 24px 28px; border-radius: 14px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,133,66,0.18); }
-  header h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 4px; }
-  header p { font-size: 0.92rem; opacity: 0.92; }
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: var(--card); padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px; }
-  .control-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  select, button { font-size: 0.9rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; font-weight: 600; transition: all 0.15s ease; }
-  select:focus, button:focus { outline: 2px solid var(--knx-green); }
-  button.primary { background: var(--knx-green); color: #fff; border-color: var(--knx-green); }
-  button.primary:hover { background: var(--knx-green-dark); }
-  button.secondary:hover { background: #f1f5f9; }
-  .stats-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
-  .progress-wrap { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
-  .progress-fill { height: 100%; background: var(--knx-green); width: 0%; transition: width 0.25s ease; }
-  .quiz-card { background: var(--card); border-radius: 14px; padding: 28px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-  .badge { display: inline-block; background: var(--knx-green-light); color: var(--knx-green-dark); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.03em; }
-  .question-text { font-size: 1.22rem; font-weight: 600; margin-bottom: 24px; color: #0f172a; }
-  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
-  @media (max-width: 540px) { .options { grid-template-columns: 1fr; } }
-  .opt-btn { padding: 16px; font-size: 1.08rem; border: 2px solid var(--border); border-radius: 10px; background: #fff; font-weight: 700; transition: all 0.15s ease; }
-  .opt-btn:hover:not(:disabled) { border-color: var(--knx-green); background: var(--knx-green-light); }
-  .opt-btn:disabled { cursor: default; }
-  .opt-btn.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); }
-  .opt-btn.wrong { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); }
-  .feedback { display: none; padding: 18px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid var(--knx-green); background: #f8fafc; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; }
+  .container { width: 100%; max-width: 760px; }
+  header { background: var(--knx-green); color: #fff; padding: 18px 22px; border-radius: 12px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  header h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+  .controls { background: var(--card); padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  select, button { padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.92rem; cursor: pointer; background: #fff; color: var(--text); }
+  button.primary { background: var(--knx-green); color: #fff; border-color: var(--knx-green); font-weight: 600; }
+  button.primary:hover { background: var(--knx-dark); }
+  .progress-wrap { background: #e2e8f0; height: 8px; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { background: var(--knx-green); height: 100%; width: 0%; transition: width 0.25s; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+  .q-text { font-size: 1.15rem; font-weight: 600; line-height: 1.5; margin-bottom: 22px; }
+  .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tf-btn { padding: 16px; font-size: 1.05rem; font-weight: 700; border: 2px solid var(--border); border-radius: 10px; transition: 0.15s; }
+  .tf-btn:hover:not(:disabled) { border-color: var(--knx-green); background: var(--knx-light); }
+  .tf-btn.correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .tf-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+  .feedback { margin-top: 18px; padding: 14px 16px; border-radius: 10px; display: none; line-height: 1.5; font-size: 0.95rem; }
   .feedback.show { display: block; }
-  .feedback.is-correct { border-left-color: var(--correct); background: #f0fdf4; }
-  .feedback.is-wrong { border-left-color: var(--wrong); background: #fef2f2; }
-  .feedback-title { font-weight: 700; font-size: 1.02rem; margin-bottom: 8px; }
-  .feedback.is-correct .feedback-title { color: var(--correct); }
-  .feedback.is-wrong .feedback-title { color: var(--wrong); }
-  .feedback p { font-size: 0.95rem; margin-bottom: 6px; }
-  .feedback p:last-child { margin-bottom: 0; }
-  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .summary-card { display: none; background: var(--card); border-radius: 14px; padding: 30px; border: 1px solid var(--border); text-align: center; }
-  .summary-card.show { display: block; }
-  .score-circle { width: 120px; height: 120px; border-radius: 50%; background: var(--knx-green-light); color: var(--knx-green-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 18px; font-weight: 800; font-size: 1.8rem; border: 4px solid var(--knx-green); }
-  .score-circle span { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; }
-  .review-list { text-align: left; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 18px; }
-  .review-item { padding: 14px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 12px; background: #fff; }
-  .review-item.missed { border-left: 4px solid var(--wrong); background: #fffbfb; }
-  .review-item.passed { border-left: 4px solid var(--correct); }
-  .tag-ans { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-left: 6px; }
-  .tag-true { background: #dbeafe; color: #1d4ed8; }
-  .tag-false { background: #fee2e2; color: #b91c1c; }
-  footer { text-align: center; margin-top: 24px; font-size: 0.82rem; color: var(--muted); }
+  .feedback.ok { background: var(--correct-bg); border-left: 4px solid var(--correct); }
+  .feedback.no { background: var(--wrong-bg); border-left: 4px solid var(--wrong); }
+  .nav { display: flex; justify-content: space-between; margin-top: 20px; }
+  .summary { text-align: center; display: none; }
+  .summary.show { display: block; }
+  .score-big { font-size: 2.4rem; font-weight: 800; color: var(--knx-green); margin: 10px 0; }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>KNX Basic Course — Day 1 System Arguments Quiz</h1>
-    <p>Interactive 56-Question True/False Trainer with Explanations &amp; Practical Examples</p>
+    <h1>KNX Basic Course Quiz</h1>
+    <span class="badge" id="scoreBadge">Score: 0 / 0</span>
   </header>
 
   <div class="controls">
-    <div class="control-group">
-      <label for="partSelect" style="font-size:0.88rem;font-weight:600;">Set:</label>
-      <select id="partSelect">
-        <option value="all">All Questions (1–56)</option>
-        <option value="part1">Part 1 (Q1–Q20)</option>
-        <option value="part2">Part 2 (Q21–Q40)</option>
-        <option value="part3">Part 3 (Q41–Q56)</option>
-        <option value="falseOnly">False Statements Only (25 Qs)</option>
-      </select>
-      <button class="secondary" id="shuffleBtn" title="Shuffle question order">Shuffle: Off</button>
+    <select id="filterSelect" onchange="resetQuiz()">
+      <option value="all">All Loaded Questions</option>
+      <option value="ch1">Chapter 1: System Arguments (56)</option>
+      <option value="ch2">Chapter 2: System Overview (167)</option>
+      <option value="false">False Statements Only</option>
+    </select>
+    <button onclick="shuffleQuiz()">Shuffle</button>
+    <button onclick="resetQuiz()">Restart</button>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="card" id="quizCard">
+    <div class="meta">
+      <span id="qChapter">Chapter 1</span>
+      <span id="qCounter">Question 1 of 56</span>
     </div>
-    <div class="control-group">
-      <button class="secondary" id="restartBtn">Restart</button>
+    <div class="q-text" id="qText">Loading questions...</div>
+    <div class="btn-group">
+      <button class="tf-btn" id="btnTrue" onclick="answer(true)">True (T)</button>
+      <button class="tf-btn" id="btnFalse" onclick="answer(false)">False (F)</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="nav">
+      <button onclick="prevQ()" id="prevBtn">← Previous</button>
+      <button class="primary" onclick="nextQ()" id="nextBtn">Next →</button>
     </div>
   </div>
 
-  <div class="stats-bar">
-    <span id="qCounter">Question 1 of 56</span>
-    <span id="scoreCounter">Score: 0 / 0</span>
-  </div>
-  <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
-
-  <div class="quiz-card" id="quizCard">
-    <div class="badge" id="topicBadge">Topic</div>
-    <div class="question-text" id="questionText">Loading question...</div>
-    <div class="options">
-      <button class="opt-btn" id="btnTrue" onclick="submitAnswer(true)">TRUE</button>
-      <button class="opt-btn" id="btnFalse" onclick="submitAnswer(false)">FALSE</button>
-    </div>
-    <div class="feedback" id="feedbackBox">
-      <div class="feedback-title" id="feedbackTitle"></div>
-      <p id="feedbackWhy"></p>
-      <p id="feedbackExample"></p>
-    </div>
-    <div class="nav-row">
-      <button class="secondary" id="prevBtn" onclick="prevQuestion()">&larr; Previous</button>
-      <button class="primary" id="nextBtn" onclick="nextQuestion()">Next &rarr;</button>
+  <div class="card summary" id="summaryCard">
+    <h2>Quiz Complete!</h2>
+    <div class="score-big" id="finalScore">0%</div>
+    <p id="finalDetail"></p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+      <button class="primary" onclick="practiceMissed()" id="missedBtn">Practice Missed Questions</button>
+      <button onclick="resetQuiz()">Restart Full Set</button>
     </div>
   </div>
-
-  <div class="summary-card" id="summaryCard">
-    <div class="score-circle">
-      <div id="finalPct">0%</div>
-      <span>Score</span>
-    </div>
-    <h2 id="summaryHeading" style="margin-bottom:6px;">Quiz Complete!</h2>
-    <p id="summarySub" style="color:var(--muted);margin-bottom:18px;"></p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <button class="primary" onclick="restartQuiz()">Retry This Set</button>
-      <button class="secondary" id="retryMissedBtn" onclick="retryMissed()">Practice Missed Questions</button>
-    </div>
-    <div class="review-list" id="reviewList"></div>
-  </div>
-
-  <footer>
-    Keyboard shortcuts: Press <strong>T</strong> for True, <strong>F</strong> for False, <strong>&rarr;</strong> for Next, <strong>&larr;</strong> for Previous.
-  </footer>
 </div>
 
+<script>window.KNX_BANK = [];</script>
+<script src="ch1.js"></script>
+<script src="ch2.js"></script>
 <script>
-const ALL_QUESTIONS = [{"id": 1, "topic": "KNX History", "q": "The KNX Association was set up to merge the bus systems of LCN, LON and EIB.", "a": false, "why": "KNX merged EIB, EHS, and BatiBUS in 1999. LCN and LON are separate competing protocols.", "example": "An old EIB building can be upgraded to KNX, while a LON building uses a different standard."}, {"id": 2, "topic": "KNX Association", "q": "The KNX Association International has its headquarters in Frankfurt.", "a": false, "why": "The headquarters is located in Brussels, Belgium, not Frankfurt.", "example": "Official KNX registrations and association governance are handled from Brussels."}, {"id": 3, "topic": "Standards", "q": "KNX is a protocol that has been standardized in Europe as well as on a worldwide level.", "a": true, "why": "It is ratified as EN 50090 in Europe and ISO/IEC 14543 internationally.", "example": "A KNX system designed in Kuwait follows the exact same standard as one in Europe or Asia."}, {"id": 4, "topic": "Hardware Freedom", "q": "All KNX manufacturers must buy certified microcontrollers from KNX Association in order to guarantee that their KNX products interwork.", "a": false, "why": "Manufacturers can use any microcontroller chip as long as the final product passes KNX certification tests.", "example": "Siemens and ABB use different internal chips, yet their devices communicate seamlessly on the bus."}, {"id": 5, "topic": "KNX Trademark", "q": "A product with the KNX trademark, just means that it was developed by this KNX member.", "a": false, "why": "The KNX logo proves the device passed official compliance and interworking certification, not just membership.", "example": "A member company cannot put the KNX logo on an uncertified prototype."}, {"id": 6, "topic": "Branding & EIB", "q": "Since the introduction of the KNX standard, KNX products may no longer be branded with the EIB logo.", "a": true, "why": "EIB was replaced by the unified KNX trademark, so new certified products carry the KNX logo.", "example": "Newly manufactured actuators only carry the KNX logo, even though they work with old EIB gear."}, {"id": 7, "topic": "Backward Compatibility", "q": "EIB and KNX products using the same medium and the same configuration mechanisms will function together in the same installation.", "a": true, "why": "KNX TP1 is 100% backwards-compatible with EIB Twisted Pair devices.", "example": "Adding a new KNX dimmer into a 20-year-old EIB house works without replacing existing switches."}, {"id": 8, "topic": "Backward Compatibility", "q": "An installation containing products that were previously EIB certified can be extended with products with KNX logo.", "a": true, "why": "Because of protocol backwards compatibility, older EIB installations can be expanded anytime.", "example": "Installing a new KNX presence detector on an existing EIB line."}, {"id": 9, "topic": "Product Testing", "q": "All KNX products are tested by KNX test engineers at the headquarters of KNX Association.", "a": false, "why": "Testing is performed by accredited independent third-party test laboratories, not at headquarters.", "example": "A manufacturer sends its new switch to a certified lab (like VDE) for approval."}, {"id": 10, "topic": "Interworking", "q": "One of the biggest advantages of KNX is the interworking between KNX products of different KNX manufacturers.", "a": true, "why": "Standardized Datapoint Types (DPTs) allow any brand's sensor to control any other brand's actuator.", "example": "A Gira wall push-button turns on a light wired to a Schneider Electric relay."}, {"id": 11, "topic": "ETS Software", "q": "ETS is not backwards compatible. Therefore, it is not possible to import product data designed for older versions of ETS, in the most recent ETS version.", "a": false, "why": "ETS is backwards compatible and imports older .pr or .knxproj files seamlessly.", "example": "Opening a 2012 ETS4 project file inside ETS6 to edit a lighting scene."}, {"id": 12, "topic": "ETS Documentation", "q": "The ETS software does not provide home owners a complete documentation of their KNX installation.", "a": false, "why": "ETS has built-in reporting tools that export full project documentation (topology, devices, group addresses).", "example": "Exporting a PDF report from ETS to hand over to the building owner at project completion."}, {"id": 13, "topic": "Energy Metering", "q": "KNX allows to measure the energy consumption only for the whole installation and not at the level of the function (e.g. it is not possible to measure the power consumption of a wall socket).", "a": false, "why": "KNX energy meters and current-sensing actuators measure power down to a single circuit or socket.", "example": "Monitoring the exact kWh used by a single kitchen wall socket or AC unit."}, {"id": 14, "topic": "Smart Home Integration", "q": "It is not possible to connect Smart home virtual assistants such as Alexa from Amazon or Google Home to a KNX installation.", "a": false, "why": "Voice assistants connect easily via a KNX IP gateway or visualization server.", "example": "Saying 'Alexa, turn off the living room lights' to trigger a KNX group address via a Gira X1 server."}, {"id": 15, "topic": "Bus Power", "q": "A large majority of the KNX TP sensors are powered from the bus and hence do not need auxiliary power.", "a": true, "why": "The KNX TP bus carries both data and 29-30 V DC power on the same two wires.", "example": "A standard wall push-button only needs the red/black KNX bus cable—no 230 V mains wire."}, {"id": 16, "topic": "Media Couplers", "q": "KNX telegrams can be transmitted from a TP medium to a RF medium (and vice versa) thereby using an appropriate media coupler. Between these two media, the use of a media coupler is required. In this case a KNX TP/RF coupler.", "a": true, "why": "Wired Twisted Pair (TP) and wireless Radio Frequency (RF) require a TP/RF media coupler to translate telegrams between them.", "example": "Pressing a battery-powered wireless KNX RF switch on a glass wall to trigger a wired TP relay in the panel."}, {"id": 17, "topic": "Configuration Modes", "q": "In E-Mode, devices are not configured with the ETS, but with the help of a central controller device, push buttons...", "a": true, "why": "Easy Mode (E-Mode) is designed for simple setups without a PC, using physical buttons or a controller to link devices.", "example": "Linking a wireless switch to a receiver by pressing a 'Learn/Link' button on both devices."}, {"id": 18, "topic": "Configuration Modes", "q": "KNX S-Mode devices are configured automatically when connected to the bus. There is no need for ETS.", "a": false, "why": "System Mode (S-Mode) devices have no pre-set function; you must use ETS on a PC to program them.", "example": "Connecting a new S-Mode actuator does nothing until you download its address and parameters from ETS."}, {"id": 19, "topic": "Application Scope", "q": "KNX is only to be used in commercial buildings. It should not be used in small home installations.", "a": false, "why": "KNX scales from a small 2-bedroom apartment up to massive airports and skyscrapers.", "example": "Using a compact 16-device KNX setup in a residential villa for lighting and shutters."}, {"id": 20, "topic": "Configuration Modes", "q": "For S-mode devices, the application software is downloaded into the devices by means of ETS. For E-mode products the application is built into the device.", "a": true, "why": "S-Mode devices ship 'blank' for maximum flexibility via ETS, while E-Mode devices come with built-in firmware logic.", "example": "Downloading a multi-function dimming application into an S-Mode switch via ETS."}, {"id": 21, "topic": "Configuration Modes", "q": "KNX devices allowing configuration via more than 1 mechanism (e.g. S-mode as well as E-mode) do not exist.", "a": false, "why": "Dual-mode devices exist that can be programmed either via Easy Mode or full ETS System Mode.", "example": "Hager tebis actuators can be linked with a local configurator or programmed in ETS."}, {"id": 22, "topic": "Wireless (KNX RF)", "q": "Currently there is no means of transmitting telegrams wirelessly.", "a": false, "why": "KNX RF transmits standard KNX telegrams wirelessly at 868 MHz.", "example": "Installing a wireless KNX RF window contact sensor without running cables."}, {"id": 23, "topic": "IP & Mobile Control", "q": "Mobile devices (e.g. smartphones with appropriate visualization software) can be used to control a KNX installation via WiFi if a KNXnet/IP router is installed.", "a": true, "why": "A KNXnet/IP router or interface bridges the Wi-Fi network to the KNX bus.", "example": "Using a smartphone app over Wi-Fi to close all motorized blinds at night."}, {"id": 24, "topic": "KNX Partner Directory", "q": "A building owner wishing to include KNX in a new building can consult the KNX partner database on the KNX Association web site to check for qualified installation companies with certified staff in his vicinity.", "a": true, "why": "KNX maintains a public global directory of certified KNX Partners searchable by country and city.", "example": "A homeowner in Kuwait searching knx.org to find certified local KNX integrators."}, {"id": 25, "topic": "Central Functions", "q": "A central function influencing many application fields in a building (lighting, blinds, heating/cooling, ...) can be easily implemented with KNX.", "a": true, "why": "A single Group Address can trigger multiple actuators across different trades simultaneously.", "example": "Pressing one 'All Off / Away' button at the front door turns off lights, lowers blinds, and sets AC to Eco mode."}, {"id": 26, "topic": "Climate Control", "q": "Individual room temperature control in a building can be implemented by means of KNX.", "a": true, "why": "Thermostats in each room measure temperature and send telegrams to heating/cooling valves or fan coils.", "example": "Setting the bedroom to 20°C while keeping the living room at 23°C independently."}, {"id": 27, "topic": "Visualization & Control", "q": "A smartphone can not be used to visualize or control KNX installations.", "a": false, "why": "Smartphones and tablets are widely used as touch panels via visualization apps.", "example": "Controlling lights and AC from an iPhone using a Jung or ComfortClick app."}, {"id": 28, "topic": "Bandwidth & Data", "q": "KNX can be used for high-speed transmission of audio and video data.", "a": false, "why": "KNX TP runs at 9,600 bps, which is built for small control commands—not high-bandwidth video/audio streaming.", "example": "You use KNX to turn a TV on/off, while HDMI or Ethernet carries the video signal."}, {"id": 29, "topic": "Bandwidth & Data", "q": "KNX can also be used as a protocol to exchange Word files between computers.", "a": false, "why": "KNX is strictly a building control protocol, not a computer file-transfer network.", "example": "Computers share Word documents over Ethernet/Wi-Fi, not the green KNX bus cable."}, {"id": 30, "topic": "Building Management", "q": "KNX can be used for controlling building management functions.", "a": true, "why": "KNX integrates lighting, HVAC, shading, security, and energy monitoring into a unified BMS.", "example": "A commercial office tower managing lights, HVAC, and CO2 levels via KNX."}, {"id": 31, "topic": "Bandwidth & Data", "q": "KNX can also be used to exchange CAD drawings with manufacturing equipment.", "a": false, "why": "Like Word files, heavy CAD engineering files cannot be sent over the low-speed KNX control bus.", "example": "Industrial Ethernet or USB transfers CAD files to CNC machines."}, {"id": 32, "topic": "KNX Association", "q": "The KNX Association is an association of manufacturers promoting the KNX technology.", "a": true, "why": "It is a non-profit organization founded and governed by over 500 building technology manufacturers.", "example": "Companies like Siemens, Schneider, ABB, and Jung are members promoting the global standard."}, {"id": 33, "topic": "KNX Association", "q": "The KNX Association is an association only consisting of ETS users.", "a": false, "why": "Its members are manufacturers (and affiliated partners), not just end-users of ETS.", "example": "Hardware and software manufacturers make up the core membership of KNX Association."}, {"id": 34, "topic": "KNX Association", "q": "The KNX Association is an organization only consisting of certified training centres.", "a": false, "why": "Training centres are certified by the association, whereas the association itself is composed of manufacturers.", "example": "A technical college is a Certified Training Centre, not the owner of the KNX Association."}, {"id": 35, "topic": "Association Objectives", "q": "One of the objectives of the KNX Association is the definition of testing and quality standards together with the KNX member companies.", "a": true, "why": "Setting strict technical specifications guarantees product reliability and cross-brand compatibility.", "example": "Defining the exact voltage and telegram timing rules every KNX device must obey."}, {"id": 36, "topic": "Association Objectives", "q": "One of the objectives of the KNX Association is to issue the authorization to use the KNX trademark.", "a": true, "why": "Only products that pass certification receive legal permission to display the KNX logo.", "example": "Issuing a certificate allowing a new thermostat model to print the KNX logo on its box."}, {"id": 37, "topic": "Association Objectives", "q": "One of the objectives of the KNX Association is the certification of training centres.", "a": true, "why": "KNX audits instructors, equipment, and facilities before certifying a school to teach KNX courses.", "example": "Inspecting a training lab's KNX demo boards before granting it Certified Training Centre status."}, {"id": 38, "topic": "Association Objectives", "q": "One of the objectives of the KNX Association is the support of world-wide maintenance centres for faulty KNX devices.", "a": false, "why": "Warranty repairs and replacements are handled by the individual manufacturer, not the KNX Association.", "example": "If an ABB actuator fails, you return it to ABB or your distributor—not to KNX Brussels."}, {"id": 39, "topic": "Association Objectives", "q": "One of the objectives of the KNX Association is to implement marketing activities.", "a": true, "why": "KNX promotes the standard globally at trade fairs, expos, and digital campaigns.", "example": "Hosting the massive KNX booth at the Light + Building exhibition in Frankfurt."}, {"id": 40, "topic": "Visualization Software", "q": "Visualization programs can only be obtained from KNX Association.", "a": false, "why": "KNX Association only makes ETS; visualization software is created by manufacturers and third-party developers.", "example": "Buying visualization software from Gira, Jung, ThinKnx, or Control4."}, {"id": 41, "topic": "Visualization Software", "q": "Visualization programs can be obtained from various KNX manufacturers.", "a": true, "why": "Almost every major KNX brand offers its own visualization server or app.", "example": "Using Schneider Electric Wiser or ABB Busch-ControlTouch."}, {"id": 42, "topic": "Visualization Software", "q": "Visualization programs do not exist for KNX installations as KNX is a decentralized system.", "a": false, "why": "Even though devices run independently without a central PLC, a visualization server can listen to the bus and display status.", "example": "A tablet on the wall showing which lights are currently ON across the house."}, {"id": 43, "topic": "Customer Benefits", "q": "KNX offers customers increased safety.", "a": true, "why": "KNX integrates window sensors, smoke detectors, panic buttons, and presence simulation.", "example": "Automatically turning on all lights and opening shutters if a smoke detector triggers."}, {"id": 44, "topic": "Customer Benefits", "q": "KNX offers customers the possibility to reduce their energy consumption.", "a": true, "why": "Presence detectors, daylight harvesting, and HVAC schedules prevent wasted electricity.", "example": "Automatically turning off lights and raising AC setpoints 10 minutes after an office empties."}, {"id": 45, "topic": "Customer Benefits", "q": "KNX offers customers the possibility of adaptation of installations to changing requirements.", "a": true, "why": "Because functions are linked in software (ETS) rather than hardwired, behavior can be changed without rewiring walls.", "example": "Reprogramming a switch button in ETS to control a fan instead of a lamp in 2 minutes."}, {"id": 46, "topic": "Customer Benefits", "q": "KNX offers customers increased convenience.", "a": true, "why": "Automated scenes, remote smartphone control, and single-touch master switches simplify daily living.", "example": "Tapping 'Movie Mode' on a wall switch to dim lights and lower blinds automatically."}, {"id": 47, "topic": "KNX Training", "q": "The KNX Association itself offers KNX basic courses to KNX installers.", "a": false, "why": "Courses are delivered by Certified KNX Training Centres, not directly by the KNX Association.", "example": "You attend your Basic Course at a certified local academy or distributor training lab."}, {"id": 48, "topic": "Installer Benefits", "q": "KNX offers installers the ability to build a single system using KNX certified devices from different manufacturers.", "a": true, "why": "Multi-vendor freedom prevents vendor lock-in and lets installers pick the best device for each task.", "example": "Combining Basalte designer switches with Mean Well power supplies and MDT actuators."}, {"id": 49, "topic": "Installer Benefits", "q": "KNX has standardized project design software for installers.", "a": true, "why": "ETS (Engineering Tool Software) is the single universal tool used to program every KNX brand.", "example": "You only need to learn ETS once to program devices from over 500 manufacturers."}, {"id": 50, "topic": "Installer Benefits", "q": "KNX offers installers the opportunity to customize installations according to customer requirements.", "a": true, "why": "ETS allows deep customization of logic, dimming curves, delays, and scenes per client.", "example": "Setting a bathroom light to turn on at 20% brightness after midnight so it doesn't blind the user."}, {"id": 51, "topic": "ETS Updates", "q": "When ETS is started, it will automatically search for updates provided that the computer is connected to the Internet and this function is activated in the ETS Settings.", "a": true, "why": "ETS includes an automatic update checker for software patches and license updates when online.", "example": "Launching ETS on your laptop and receiving a notification that a new ETS6 patch is ready."}, {"id": 52, "topic": "Training Benefits", "q": "One of the benefits of certified KNX training is the standardized minimum course content.", "a": true, "why": "Every certified training centre worldwide must teach the exact same official KNX syllabus.", "example": "Whether you take the KNX Basic Course in Kuwait, Germany, or India, you learn the exact same core topics."}, {"id": 53, "topic": "Training Benefits", "q": "One of the benefits of certified KNX training is a recognized qualification after passing a final exam.", "a": true, "why": "Passing both the theoretical and practical exams earns an internationally recognized KNX Certificate.", "example": "Showing your official KNX certificate to employers or clients to prove your competence."}, {"id": 54, "topic": "Training Benefits", "q": "One of the benefits of certified KNX training is the guaranteed rebate for KNX products at KNX wholesalers.", "a": false, "why": "Wholesalers set their own commercial pricing; passing the exam does not guarantee a discount.", "example": "Two certified KNX Partners may get different pricing depending on their purchase volume with a distributor."}, {"id": 55, "topic": "Training Benefits", "q": "One of the benefits of certified KNX training is the possibility to be registered for KNX partnership.", "a": true, "why": "Passing the Basic Course exam makes you eligible to register as an official KNX Partner in your MyKNX account.", "example": "Activating your partner profile on my.knx.org after passing your exam."}, {"id": 56, "topic": "Training Benefits", "q": "One of the benefits of certified KNX training is the opportunity to advertise using the KNX partner logo.", "a": true, "why": "Registered KNX Partners may display the official KNX Partner logo on websites, business cards, and vans.", "example": "Printing the KNX Partner logo on your engineering company's business card."}];
+  let active = [], idx = 0, answers = {};
 
-let activeList = [...ALL_QUESTIONS];
-let currentIndex = 0;
-let shuffleMode = false;
-let userAnswers = {};
+  function getFiltered() {
+    const f = document.getElementById('filterSelect').value;
+    if (f === 'ch1') return window.KNX_BANK.filter(q => q.ch === 1);
+    if (f === 'ch2') return window.KNX_BANK.filter(q => q.ch === 2);
+    if (f === 'false') return window.KNX_BANK.filter(q => q.a === false);
+    return [...window.KNX_BANK];
+  }
 
-const partSelect = document.getElementById('partSelect');
-const shuffleBtn = document.getElementById('shuffleBtn');
-const restartBtn = document.getElementById('restartBtn');
+  function resetQuiz(customList) {
+    active = customList || getFiltered();
+    idx = 0; answers = {};
+    document.getElementById('quizCard').style.display = 'block';
+    document.getElementById('summaryCard').classList.remove('show');
+    render();
+  }
 
-function buildList() {
-  const mode = partSelect.value;
-  let list = [];
-  if (mode === 'all') list = [...ALL_QUESTIONS];
-  else if (mode === 'part1') list = ALL_QUESTIONS.filter(q => q.id >= 1 && q.id <= 20);
-  else if (mode === 'part2') list = ALL_QUESTIONS.filter(q => q.id >= 21 && q.id <= 40);
-  else if (mode === 'part3') list = ALL_QUESTIONS.filter(q => q.id >= 41 && q.id <= 56);
-  else if (mode === 'falseOnly') list = ALL_QUESTIONS.filter(q => q.a === false);
+  function shuffleQuiz() {
+    active = getFiltered().sort(() => Math.random() - 0.5);
+    idx = 0; answers = {};
+    document.getElementById('quizCard').style.display = 'block';
+    document.getElementById('summaryCard').classList.remove('show');
+    render();
+  }
 
-  if (shuffleMode) {
-    for (let i = list.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [list[i], list[j]] = [list[j], list[i]];
+  function render() {
+    if (!active.length) {
+      document.getElementById('qText').textContent = "No questions loaded for this selection yet.";
+      return;
     }
-  }
-  activeList = list;
-  currentIndex = 0;
-  userAnswers = {};
-  document.getElementById('summaryCard').classList.remove('show');
-  document.getElementById('quizCard').style.display = 'block';
-  renderQuestion();
-}
+    const item = active[idx];
+    document.getElementById('qChapter').textContent = `Chapter ${item.ch} • Q#${item.id}`;
+    document.getElementById('qCounter').textContent = `Question ${idx + 1} of ${active.length}`;
+    document.getElementById('qText').textContent = item.q;
+    document.getElementById('progressBar').style.width = `${((idx + 1) / active.length) * 100}%`;
 
-function renderQuestion() {
-  const item = activeList[currentIndex];
-  const total = activeList.length;
-  const answeredCount = Object.keys(userAnswers).length;
-  let correctCount = 0;
-  activeList.forEach(q => {
-    if (userAnswers[q.id] === q.a) correctCount++;
-  });
+    const bT = document.getElementById('btnTrue'), bF = document.getElementById('btnFalse');
+    const fb = document.getElementById('feedback');
+    bT.className = 'tf-btn'; bF.className = 'tf-btn';
+    bT.disabled = false; bF.disabled = false;
+    fb.className = 'feedback'; fb.innerHTML = '';
 
-  document.getElementById('qCounter').textContent = `Question ${currentIndex + 1} of ${total} (Sheet #${item.id})`;
-  document.getElementById('scoreCounter').textContent = `Score: ${correctCount} / ${answeredCount}`;
-  document.getElementById('progressBar').style.width = `${((currentIndex + 1) / total) * 100}%`;
-  document.getElementById('topicBadge').textContent = `#${item.id} • ${item.topic}`;
-  document.getElementById('questionText').textContent = item.q;
-
-  const btnTrue = document.getElementById('btnTrue');
-  const btnFalse = document.getElementById('btnFalse');
-  const fbBox = document.getElementById('feedbackBox');
-
-  btnTrue.className = 'opt-btn';
-  btnFalse.className = 'opt-btn';
-  btnTrue.disabled = false;
-  btnFalse.disabled = false;
-  fbBox.className = 'feedback';
-
-  if (userAnswers.hasOwnProperty(item.id)) {
-    const chosen = userAnswers[item.id];
-    const isRight = chosen === item.a;
-    btnTrue.disabled = true;
-    btnFalse.disabled = true;
-
-    if (item.a === true) btnTrue.classList.add('correct');
-    else btnFalse.classList.add('correct');
-
-    if (!isRight) {
-      if (chosen === true) btnTrue.classList.add('wrong');
-      else btnFalse.classList.add('wrong');
+    const prevAns = answers[idx];
+    if (prevAns !== undefined) {
+      bT.disabled = true; bF.disabled = true;
+      const isRight = prevAns === item.a;
+      (prevAns ? bT : bF).classList.add(isRight ? 'correct' : 'wrong');
+      if (!isRight) (item.a ? bT : bF).classList.add('correct');
+      fb.className = `feedback show ${isRight ? 'ok' : 'no'}`;
+      fb.innerHTML = `<strong>${isRight ? 'Correct!' : 'Incorrect.'}</strong> Answer: <b>${item.a ? 'True' : 'False'}</b>` + (item.why ? `<br>${item.why}` : '');
     }
-
-    fbBox.classList.add('show', isRight ? 'is-correct' : 'is-wrong');
-    document.getElementById('feedbackTitle').textContent = isRight
-      ? `Correct! The answer is ${item.a ? 'TRUE' : 'FALSE'}.`
-      : `Incorrect — The correct answer is ${item.a ? 'TRUE' : 'FALSE'}.`;
-    document.getElementById('feedbackWhy').innerHTML = `<strong>Why &amp; How:</strong> ${item.why}`;
-    document.getElementById('feedbackExample').innerHTML = `<strong>Example:</strong> ${item.example}`;
+    updateScore();
+    document.getElementById('prevBtn').disabled = idx === 0;
+    document.getElementById('nextBtn').textContent = idx === active.length - 1 ? 'Finish' : 'Next →';
   }
 
-  document.getElementById('prevBtn').disabled = currentIndex === 0;
-  document.getElementById('nextBtn').textContent = currentIndex === total - 1 ? 'Finish Quiz' : 'Next →';
-}
-
-function submitAnswer(val) {
-  const item = activeList[currentIndex];
-  if (userAnswers.hasOwnProperty(item.id)) return;
-  userAnswers[item.id] = val;
-  renderQuestion();
-}
-
-function prevQuestion() {
-  if (currentIndex > 0) {
-    currentIndex--;
-    renderQuestion();
+  function answer(val) {
+    if (answers[idx] !== undefined) return;
+    answers[idx] = val;
+    render();
   }
-}
 
-function nextQuestion() {
-  if (currentIndex < activeList.length - 1) {
-    currentIndex++;
-    renderQuestion();
-  } else {
-    showSummary();
+  function updateScore() {
+    let right = 0, total = Object.keys(answers).length;
+    for (const k in answers) if (answers[k] === active[k].a) right++;
+    document.getElementById('scoreBadge').textContent = `Score: ${right} / ${total}`;
   }
-}
 
-function showSummary() {
-  document.getElementById('quizCard').style.display = 'none';
-  const summaryCard = document.getElementById('summaryCard');
-  summaryCard.classList.add('show');
+  function prevQ() { if (idx > 0) { idx--; render(); } }
+  function nextQ() {
+    if (idx < active.length - 1) { idx++; render(); }
+    else showSummary();
+  }
 
-  const total = activeList.length;
-  let correctCount = 0;
-  const missed = [];
+  function showSummary() {
+    document.getElementById('quizCard').style.display = 'none';
+    const sc = document.getElementById('summaryCard');
+    sc.classList.add('show');
+    let right = 0;
+    active.forEach((q, i) => { if (answers[i] === q.a) right++; });
+    const pct = Math.round((right / active.length) * 100);
+    document.getElementById('finalScore').textContent = `${pct}% (${right}/${active.length})`;
+    document.getElementById('finalDetail').textContent = `You answered ${right} out of ${active.length} questions correctly.`;
+    document.getElementById('missedBtn').style.display = right < active.length ? 'inline-block' : 'none';
+  }
 
-  activeList.forEach(q => {
-    if (userAnswers[q.id] === q.a) correctCount++;
-    else missed.push(q);
+  function practiceMissed() {
+    const missed = active.filter((q, i) => answers[i] !== q.a);
+    if (missed.length) resetQuiz(missed);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 't') answer(true);
+    if (e.key.toLowerCase() === 'f') answer(false);
+    if (e.key === 'ArrowRight') nextQ();
+    if (e.key === 'ArrowLeft') prevQ();
   });
 
-  const pct = Math.round((correctCount / total) * 100);
-  document.getElementById('finalPct').textContent = `${pct}%`;
-  document.getElementById('summarySub').textContent = `You answered ${correctCount} out of ${total} questions correctly.`;
-  document.getElementById('retryMissedBtn').style.display = missed.length > 0 ? 'inline-block' : 'none';
-
-  const reviewList = document.getElementById('reviewList');
-  reviewList.innerHTML = '<h3 style="margin-bottom:12px;font-size:1.05rem;">Question Review</h3>';
-  activeList.forEach(q => {
-    const userAns = userAnswers[q.id];
-    const isRight = userAns === q.a;
-    const statusText = userAns === undefined ? 'Unanswered' : (isRight ? 'Correct' : `Your Answer: ${userAns ? 'TRUE' : 'FALSE'}`);
-    const div = document.createElement('div');
-    div.className = `review-item ${isRight ? 'passed' : 'missed'}`;
-    div.innerHTML = `
-      <div style="font-weight:700;margin-bottom:4px;">
-        #${q.id}. ${q.q}
-        <span class="tag-ans ${q.a ? 'tag-true' : 'tag-false'}">Answer: ${q.a ? 'TRUE' : 'FALSE'}</span>
-      </div>
-      <div style="font-size:0.86rem;color:var(--muted);margin-bottom:4px;">${statusText} • ${q.topic}</div>
-      <div style="font-size:0.9rem;">${q.why}</div>
-    `;
-    reviewList.appendChild(div);
-  });
-}
-
-function restartQuiz() {
-  buildList();
-}
-
-function retryMissed() {
-  const missed = activeList.filter(q => userAnswers[q.id] !== q.a);
-  if (missed.length === 0) return;
-  activeList = missed;
-  currentIndex = 0;
-  userAnswers = {};
-  document.getElementById('summaryCard').classList.remove('show');
-  document.getElementById('quizCard').style.display = 'block';
-  renderQuestion();
-}
-
-partSelect.addEventListener('change', buildList);
-restartBtn.addEventListener('click', buildList);
-shuffleBtn.addEventListener('click', () => {
-  shuffleMode = !shuffleMode;
-  shuffleBtn.textContent = `Shuffle: ${shuffleMode ? 'On' : 'Off'}`;
-  buildList();
-});
-
-document.addEventListener('keydown', (e) => {
-  if (document.getElementById('summaryCard').classList.contains('show')) return;
-  if (e.key === 't' || e.key === 'T') submitAnswer(true);
-  else if (e.key === 'f' || e.key === 'F') submitAnswer(false);
-  else if (e.key === 'ArrowRight') nextQuestion();
-  else if (e.key === 'ArrowLeft') prevQuestion();
-});
-
-buildList();
+  resetQuiz();
 </script>
 </body>
 </html>
