@@ -127,4 +127,5 @@ window.KNX_BANK.push(
   {ch:2,id:164,q:"The maximum permitted length of a line segment can be extended by using a more powerful power supply",a:false,why:"Cable limits (350 m / 700 m / 1000 m) are governed by signal timing and capacitance, not PSU wattage."},
   {ch:2,id:165,q:"The maximum permitted length of a line segment can be extended by using a bus cable with a lower capacitance per unit length",a:false,why:"Standard KNX TP rules strictly cap line segments at 1000 m without repeaters/couplers."},
   {ch:2,id:166,q:"The maximum permitted length of a line segment can be extended by using bus coupling units with a higher transmission capacity",a:false,why:"All certified KNX TP transceivers follow the exact same electrical spec; you must use a line coupler/repeater to extend distance."},
-  {ch:2,id:167,q:"The maximum permitted length of a line segment can be extended by lowering the data transmission rate",a:false,why:"KNX TP operates at a fixed baud rate of 9,600 bit/s that cannot be lowered."});
+  {ch:2,id:167,q:"The maximum permitted length of a line segment can be extended by lowering the data transmission rate",a:false,why:"KNX TP operates at a fixed baud rate of 9,600 bit/s that cannot be lowered."}
+);
